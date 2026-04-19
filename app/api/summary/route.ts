@@ -93,7 +93,7 @@ function buildColumnStats(headers: string[], sampleData: Record<string, string |
       name: col,
       type: isNumeric ? "numeric" : isDate ? "date" : "categorical",
       uniqueValues,
-      sampleValues: [...new Set(strVals)].slice(0, 5),
+      sampleValues: Array.from(new Set(strVals)).slice(0, 5),
       nullCount,
     };
 
